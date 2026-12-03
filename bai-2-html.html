@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 2 — Cấu trúc HTML | Học làm web của Mon</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #f6f1e7; color: #33302a; line-height: 1.6; }
+  header { background: #4c7a3f; color: #fff; padding: 32px 20px; text-align: center; }
+  header h1 { margin: 0 0 8px; font-size: 1.8rem; }
+  header p { margin: 0; opacity: 0.9; }
+  nav { text-align: center; padding: 12px; background: #e9e2cf; }
+  nav a { color: #4c7a3f; font-weight: 600; text-decoration: none; margin: 0 10px; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px; }
+  section { background: #fff; border: 1px solid #e3dcc9; border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; }
+  h2 { margin-top: 0; color: #4c7a3f; }
+  code { background: #f0ebdd; padding: 2px 6px; border-radius: 6px; }
+  pre { background: #33302a; color: #f6f1e7; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 0.9rem; }
+  pre code { background: none; padding: 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #e3dcc9; padding: 8px 10px; text-align: left; }
+  th { background: #f0ebdd; }
+  .quiz-q { margin-bottom: 16px; }
+  .quiz-q p { font-weight: 600; margin-bottom: 8px; }
+  .quiz-q button { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 10px 12px; border: 1px solid #d8d0b8; border-radius: 8px; background: #fff; cursor: pointer; font-size: 1rem; }
+  .quiz-q button:hover { background: #f6f1e7; }
+  .quiz-q button.dung { background: #dcead2; border-color: #4c7a3f; }
+  .quiz-q button.sai { background: #f3d9d2; border-color: #b0563a; }
+  .ket-qua { font-weight: 600; min-height: 1.4em; }
+  textarea { width: 100%; min-height: 140px; font-family: monospace; font-size: 0.95rem; padding: 10px; border: 1px solid #d8d0b8; border-radius: 8px; box-sizing: border-box; }
+  .nut { background: #4c7a3f; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 1rem; margin: 8px 8px 0 0; }
+  .nut.phu { background: #fff; color: #4c7a3f; border: 1px solid #4c7a3f; }
+  #xem-truoc { border: 1px dashed #b8ad8d; border-radius: 8px; padding: 16px; margin-top: 12px; background: #fdfbf5; min-height: 60px; }
+  footer { text-align: center; color: #8a8371; padding: 24px 16px 40px; font-size: 0.9rem; }
+  footer a { color: #4c7a3f; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bài 2 — Cấu trúc HTML</h1>
+  <p>HTML là khung xương của trang web: tiêu đề, đoạn văn, ảnh, liên kết.</p>
+</header>
+<nav><a href="index.html">← Trang chủ</a> · <a href="bai-3-css.html">Bài 3: CSS cơ bản →</a></nav>
+<main>
+  <section>
+    <h2>1. HTML là gì?</h2>
+    <p>HTML viết tắt của <strong>HyperText Markup Language</strong> — ngôn ngữ đánh dấu siêu văn bản. Nó không phải ngôn ngữ lập trình mà là cách <strong>mô tả cấu trúc</strong>: chỗ nào là tiêu đề, chỗ nào là đoạn văn, chỗ nào là ảnh.</p>
+    <p>Một <strong>thẻ (tag)</strong> thường có thẻ mở và thẻ đóng: <code>&lt;p&gt;...&lt;/p&gt;</code>. Nội dung nằm giữa hai thẻ gọi là một <strong>phần tử (element)</strong>.</p>
+  </section>
+  <section>
+    <h2>2. Khung xương của mọi trang</h2>
+    <p>Mọi trang web đều bắt đầu từ khung này:</p>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="vi"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Tiêu đề hiện trên tab trình duyệt&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Tiêu đề lớn nhất&lt;/h1&gt;
+    &lt;p&gt;Một đoạn văn.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <ul>
+      <li><code>&lt;head&gt;</code> — thông tin về trang (tiêu đề tab, mã chữ), không hiện ra màn hình.</li>
+      <li><code>&lt;body&gt;</code> — mọi thứ bạn nhìn thấy trên trang đều nằm trong này.</li>
+      <li><code>&lt;title&gt;</code> — chữ hiện trên tab trình duyệt.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>3. Các thẻ hay dùng nhất</h2>
+    <table>
+      <tr><th>Thẻ</th><th>Dùng để</th><th>Ví dụ</th></tr>
+      <tr><td><code>h1</code> – <code>h6</code></td><td>Tiêu đề, từ lớn nhất (h1) đến nhỏ nhất (h6)</td><td><code>&lt;h1&gt;Chào mừng&lt;/h1&gt;</code></td></tr>
+      <tr><td><code>p</code></td><td>Đoạn văn</td><td><code>&lt;p&gt;Hôm nay trời đẹp.&lt;/p&gt;</code></td></tr>
+      <tr><td><code>a</code></td><td>Liên kết, cần thuộc tính <code>href</code></td><td><code>&lt;a href="bai-3-css.html"&gt;Sang Bài 3&lt;/a&gt;</code></td></tr>
+      <tr><td><code>img</code></td><td>Chèn ảnh, cần <code>src</code> và <code>alt</code></td><td><code>&lt;img src="gao.jpg" alt="Bao gạo"&gt;</code></td></tr>
+      <tr><td><code>ul</code>, <code>ol</code>, <code>li</code></td><td>Danh sách (không thứ tự / có thứ tự) và từng mục</td><td><code>&lt;ul&gt;&lt;li&gt;Gạo ST25&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
+      <tr><td><code>header</code>, <code>main</code>, <code>section</code>, <code>footer</code></td><td>Chia bố cục trang thành từng vùng có nghĩa</td><td><code>&lt;header&gt;...&lt;/header&gt;</code></td></tr>
+    </table>
+    <p><strong>Quy tắc lồng thẻ:</strong> thẻ nào mở sau thì đóng trước. Đúng: <code>&lt;p&gt;&lt;strong&gt;Gạo ngon&lt;/strong&gt; mới về.&lt;/p&gt;</code>. Sai: <code>&lt;p&gt;&lt;strong&gt;Gạo ngon&lt;/p&gt;&lt;/strong&gt;</code>.</p>
+  </section>
+  <section>
+    <h2>4. Ví dụ thật: chính trang này</h2>
+    <p>Trang chủ của bạn có khung như sau: <code>header</code> chứa dòng chào mừng, <code>main</code> chứa các <code>section</code> ("Đây là đâu?", "Học gì tiếp theo?", "Thử một việc nhỏ"), và <code>footer</code> ở cuối trang. Bài học này cũng dùng đúng khung đó.</p>
+  </section>
+  <section>
+    <h2>Bài tập 1 — Trắc nghiệm nhanh</h2>
+    <p>Bấm chọn đáp án, kết quả hiện ngay.</p>
+    <div class="quiz-q">
+      <p>Câu 1: Thẻ nào tạo tiêu đề lớn nhất?</p>
+      <button data-dung="1">h1</button>
+      <button>h6</button>
+      <button>title</button>
+      <button>head</button>
+      <p class="ket-qua"></p>
+    </div>
+    <div class="quiz-q">
+      <p>Câu 2: Nội dung hiển thị trên trang nằm trong thẻ nào?</p>
+      <button>head</button>
+      <button data-dung="1">body</button>
+      <button>html</button>
+      <button>title</button>
+      <p class="ket-qua"></p>
+    </div>
+    <div class="quiz-q">
+      <p>Câu 3: Thẻ nào dùng để chèn ảnh?</p>
+      <button>a</button>
+      <button>p</button>
+      <button data-dung="1">img</button>
+      <button>link</button>
+      <p class="ket-qua"></p>
+    </div>
+    <p id="diem-quiz">Điểm: 0 / 3</p>
+  </section>
+  <section>
+    <h2>Bài tập 2 — Viết thử và xem kết quả ngay</h2>
+    <p>Gõ vài dòng HTML vào ô dưới, bấm <strong>"Xem kết quả"</strong> để thấy trang hiển thị ra sao. Thử đổi tiêu đề, thêm một đoạn văn và một liên kết.</p>
+    <textarea id="ma-html">&lt;h2&gt;Gạo mới về&lt;/h2&gt;
+&lt;p&gt;Gạo ST25 thơm dẻo, hạt dài đều.&lt;/p&gt;
+&lt;a href="bai-3-css.html"&gt;Xem Bài 3: CSS cơ bản&lt;/a&gt;</textarea>
+    <br>
+    <button class="nut" id="nut-xem">Xem kết quả</button>
+    <button class="nut phu" id="nut-mau">Đáp án mẫu</button>
+    <button class="nut phu" id="nut-xoa">Xóa</button>
+    <div id="xem-truoc"></div>
+  </section>
+</main>
+<footer>Học làm web của Mon — Bài 2: Cấu trúc HTML · <a href="index.html">Về trang chủ</a></footer>
+<script>
+  var diem = 0, daTraLoi = 0;
+  document.querySelectorAll('.quiz-q').forEach(function (khoi) {
+    var nut = khoi.querySelectorAll('button');
+    var ketQua = khoi.querySelector('.ket-qua');
+    nut.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (khoi.dataset.xong) return;
+        khoi.dataset.xong = '1';
+        daTraLoi++;
+        if (b.dataset.dung) { b.classList.add('dung'); ketQua.textContent = 'Đúng rồi!'; diem++; }
+        else { b.classList.add('sai'); ketQua.textContent = 'Chưa đúng — đáp án đúng đã tô xanh.'; khoi.querySelector('[data-dung]').classList.add('dung'); }
+        document.getElementById('diem-quiz').textContent = 'Điểm: ' + diem + ' / 3' + (daTraLoi === 3 ? (diem === 3 ? ' — Xuất sắc!' : ' — Làm lại Bài tập 2 để nhớ lâu hơn nhé.') : '');
+      });
+    });
+  });
+  var oNhap = document.getElementById('ma-html');
+  var oXem = document.getElementById('xem-truoc');
+  var mau = '<h2>Gạo mới về</h2>\n<p>Gạo ST25 thơm dẻo, hạt dài đều.</p>\n<ul>\n  <li>Gạo ST25 — 25.000đ/kg</li>\n  <li>Gạo Jasmine — 18.000đ/kg</li>\n</ul>\n<a href="bai-3-css.html">Xem Bài 3: CSS cơ bản</a>';
+  document.getElementById('nut-xem').addEventListener('click', function () { oXem.innerHTML = oNhap.value; });
+  document.getElementById('nut-mau').addEventListener('click', function () { oNhap.value = mau; oXem.innerHTML = mau; });
+  document.getElementById('nut-xoa').addEventListener('click', function () { oNhap.value = ''; oXem.innerHTML = ''; });
+  oXem.innerHTML = oNhap.value;
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 3 — CSS cơ bản | Học làm web của Mon</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #f6f1e7; color: #33302a; line-height: 1.6; }
+  header { background: #4c7a3f; color: #fff; padding: 32px 20px; text-align: center; }
+  header h1 { margin: 0 0 8px; font-size: 1.8rem; }
+  header p { margin: 0; opacity: 0.9; }
+  nav { text-align: center; padding: 12px; background: #e9e2cf; }
+  nav a { color: #4c7a3f; font-weight: 600; text-decoration: none; margin: 0 10px; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px; }
+  section { background: #fff; border: 1px solid #e3dcc9; border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; }
+  h2 { margin-top: 0; color: #4c7a3f; }
+  code { background: #f0ebdd; padding: 2px 6px; border-radius: 6px; }
+  pre { background: #33302a; color: #f6f1e7; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 0.9rem; }
+  pre code { background: none; padding: 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #e3dcc9; padding: 8px 10px; text-align: left; }
+  th { background: #f0ebdd; }
+  .quiz-q { margin-bottom: 16px; }
+  .quiz-q p { font-weight: 600; margin-bottom: 8px; }
+  .quiz-q button { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 10px 12px; border: 1px solid #d8d0b8; border-radius: 8px; background: #fff; cursor: pointer; font-size: 1rem; }
+  .quiz-q button:hover { background: #f6f1e7; }
+  .quiz-q button.dung { background: #dcead2; border-color: #4c7a3f; }
+  .quiz-q button.sai { background: #f3d9d2; border-color: #b0563a; }
+  .ket-qua { font-weight: 600; min-height: 1.4em; }
+  .nut { background: #4c7a3f; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 1rem; margin: 8px 8px 0 0; }
+  .nut.phu { background: #fff; color: #4c7a3f; border: 1px solid #4c7a3f; }
+  .nut.nho { padding: 6px 12px; font-size: 0.95rem; }
+  .nut.nho.bam { background: #4c7a3f; color: #fff; }
+  #the-mau { border: 1px solid #d8d0b8; padding: 20px; margin: 12px 0; background: #fff; }
+  .hang-dieu-khien { margin: 10px 0; }
+  .hang-dieu-khien label { display: inline-block; min-width: 140px; font-weight: 600; }
+  footer { text-align: center; color: #8a8371; padding: 24px 16px 40px; font-size: 0.9rem; }
+  footer a { color: #4c7a3f; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bài 3 — CSS cơ bản</h1>
+  <p>CSS là màu sắc, chữ và bố cục: nó làm khung HTML trở nên đẹp.</p>
+</header>
+<nav><a href="index.html">← Trang chủ</a> · <a href="bai-2-html.html">← Bài 2: Cấu trúc HTML</a></nav>
+<main>
+  <section>
+    <h2>1. CSS là gì?</h2>
+    <p>CSS viết tắt của <strong>Cascading Style Sheets</strong>. Nếu HTML là khung xương thì CSS là quần áo và cách trang điểm: màu chữ, màu nền, cỡ chữ, khoảng cách, bo góc.</p>
+    <p>Một quy tắc CSS có 3 phần:</p>
+    <pre><code>h1 {               /* bộ chọn: áp cho thẻ nào */
+  color: #4c7a3f;    /* thuộc tính: giá trị */
+  font-size: 2rem;
+}</code></pre>
+    <p>Đọc là: "thẻ h1 nào cũng có màu chữ xanh lá và cỡ chữ 2rem".</p>
+  </section>
+  <section>
+    <h2>2. Ba cách gắn CSS vào trang</h2>
+    <ul>
+      <li><strong>Trong thẻ <code>&lt;style&gt;</code></strong> ở phần <code>&lt;head&gt;</code> — cách trang này đang dùng, tiện cho trang nhỏ.</li>
+      <li><strong>File riêng</strong> (<code>style.css</code>) rồi liên kết bằng <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> — gọn nhất khi trang lớn dần.</li>
+      <li><strong>Inline</strong> (<code>style="..."</code> ngay trong thẻ) — chỉ dùng cho trường hợp đặc biệt, khó quản lý.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>3. Thuộc tính hay dùng nhất</h2>
+    <table>
+      <tr><th>Thuộc tính</th><th>Làm gì</th><th>Ví dụ</th></tr>
+      <tr><td><code>color</code></td><td>Màu chữ</td><td><code>color: #4c7a3f;</code></td></tr>
+      <tr><td><code>background-color</code></td><td>Màu nền</td><td><code>background-color: #f6f1e7;</code></td></tr>
+      <tr><td><code>font-size</code></td><td>Cỡ chữ</td><td><code>font-size: 20px;</code></td></tr>
+      <tr><td><code>font-family</code></td><td>Kiểu chữ</td><td><code>font-family: system-ui, sans-serif;</code></td></tr>
+      <tr><td><code>text-align</code></td><td>Căn chữ: left, center, right</td><td><code>text-align: center;</code></td></tr>
+      <tr><td><code>margin</code> / <code>padding</code></td><td>Khoảng cách ngoài / trong khung</td><td><code>margin: 0 auto; padding: 20px;</code></td></tr>
+      <tr><td><code>border-radius</code></td><td>Bo tròn góc</td><td><code>border-radius: 12px;</code></td></tr>
+    </table>
+    <p><strong>Ví dụ thật:</strong> màu xanh lá <code>#4c7a3f</code> ở đầu trang này và nền kem <code>#f6f1e7</code> đều là CSS — đổi hai con số đó là cả trang đổi màu.</p>
+  </section>
+  <section>
+    <h2>4. Bộ chọn: chọn đúng phần tử cần tô màu</h2>
+    <ul>
+      <li><code>h1 { ... }</code> — chọn mọi thẻ h1.</li>
+      <li><code>.ten-lop { ... }</code> — chọn mọi phần tử có <code>class="ten-lop"</code> (dấu chấm).</li>
+      <li><code>#ten-id { ... }</code> — chọn phần tử có <code>id="ten-id"</code> (dấu thăng), mỗi id chỉ dùng một lần.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Bài tập 1 — Trắc nghiệm nhanh</h2>
+    <p>Bấm chọn đáp án, kết quả hiện ngay.</p>
+    <div class="quiz-q">
+      <p>Câu 1: Viết đúng để đổi màu chữ thành đỏ?</p>
+      <button data-dung="1">color: red;</button>
+      <button>text-color: red;</button>
+      <button>font-color: red;</button>
+      <p class="ket-qua"></p>
+    </div>
+    <div class="quiz-q">
+      <p>Câu 2: Dấu nào dùng cho bộ chọn class?</p>
+      <button data-dung="1">.</button>
+      <button>#</button>
+      <button>*</button>
+      <p class="ket-qua"></p>
+    </div>
+    <div class="quiz-q">
+      <p>Câu 3: Thuộc tính nào bo tròn góc khung?</p>
+      <button>round-corner</button>
+      <button>border-round</button>
+      <button data-dung="1">border-radius</button>
+      <p class="ket-qua"></p>
+    </div>
+    <p id="diem-quiz">Điểm: 0 / 3</p>
+  </section>
+  <section>
+    <h2>Bài tập 2 — Sân chơi CSS: chỉnh thử, thấy ngay</h2>
+    <p>Chỉnh các nút dưới đây, tấm thẻ mẫu đổi theo ngay. Đoạn CSS bạn vừa tạo hiện ở ô bên dưới — copy về dùng cho trang của mình được luôn.</p>
+    <div id="the-mau">
+      <strong>Gạo ST25</strong><br>
+      Thơm dẻo, hạt dài đều — nấu cơm mới cả nhà ùa về.
+    </div>
+    <div class="hang-dieu-khien">
+      <label for="mau-chu">Màu chữ:</label>
+      <input type="color" id="mau-chu" value="#33302a">
+    </div>
+    <div class="hang-dieu-khien">
+      <label for="mau-nen">Màu nền thẻ:</label>
+      <input type="color" id="mau-nen" value="#ffffff">
+    </div>
+    <div class="hang-dieu-khien">
+      <label for="co-chu">Cỡ chữ:</label>
+      <input type="range" id="co-chu" min="14" max="32" value="18">
+      <span id="co-chu-so">18px</span>
+    </div>
+    <div class="hang-dieu-khien">
+      <label>Căn chữ:</label>
+      <button class="nut nho bam" data-can="left">Trái</button>
+      <button class="nut nho" data-can="center">Giữa</button>
+      <button class="nut nho" data-can="right">Phải</button>
+    </div>
+    <div class="hang-dieu-khien">
+      <label for="bo-goc">Bo góc:</label>
+      <input type="range" id="bo-goc" min="0" max="30" value="12">
+      <span id="bo-goc-so">12px</span>
+    </div>
+    <pre><code id="ma-css"></code></pre>
+    <button class="nut" id="nut-mac-dinh">Về mặc định</button>
+  </section>
+</main>
+<footer>Học làm web của Mon — Bài 3: CSS cơ bản · <a href="index.html">Về trang chủ</a></footer>
+<script>
+  var diem = 0, daTraLoi = 0;
+  document.querySelectorAll('.quiz-q').forEach(function (khoi) {
+    var nut = khoi.querySelectorAll('button');
+    var ketQua = khoi.querySelector('.ket-qua');
+    nut.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (khoi.dataset.xong) return;
+        khoi.dataset.xong = '1';
+        daTraLoi++;
+        if (b.dataset.dung) { b.classList.add('dung'); ketQua.textContent = 'Đúng rồi!'; diem++; }
+        else { b.classList.add('sai'); ketQua.textContent = 'Chưa đúng — đáp án đúng đã tô xanh.'; khoi.querySelector('[data-dung]').classList.add('dung'); }
+        document.getElementById('diem-quiz').textContent = 'Điểm: ' + diem + ' / 3' + (daTraLoi === 3 ? (diem === 3 ? ' — Xuất sắc!' : ' — Thử lại sân chơi CSS bên dưới để nhớ lâu hơn nhé.') : '');
+      });
+    });
+  });
+  var the = document.getElementById('the-mau');
+  var oMauChu = document.getElementById('mau-chu');
+  var oMauNen = document.getElementById('mau-nen');
+  var oCoChu = document.getElementById('co-chu');
+  var oBoGoc = document.getElementById('bo-goc');
+  var canChu = 'left';
+  var nutCan = document.querySelectorAll('[data-can]');
+  function capNhat() {
+    the.style.color = oMauChu.value;
+    the.style.backgroundColor = oMauNen.value;
+    the.style.fontSize = oCoChu.value + 'px';
+    the.style.textAlign = canChu;
+    the.style.borderRadius = oBoGoc.value + 'px';
+    document.getElementById('ma-css').textContent = '.the-gao {\n  color: ' + oMauChu.value + ';\n  background-color: ' + oMauNen.value + ';\n  font-size: ' + oCoChu.value + 'px;\n  text-align: ' + canChu + ';\n  border-radius: ' + oBoGoc.value + 'px;\n}';
+    document.getElementById('co-chu-so').textContent = oCoChu.value + 'px';
+    document.getElementById('bo-goc-so').textContent = oBoGoc.value + 'px';
+  }
+  [oMauChu, oMauNen, oCoChu, oBoGoc].forEach(function (o) { o.addEventListener('input', capNhat); });
+  nutCan.forEach(function (b) {
+    b.addEventListener('click', function () {
+      canChu = b.dataset.can;
+      nutCan.forEach(function (n) { n.classList.remove('bam'); });
+      b.classList.add('bam');
+      capNhat();
+    });
+  });
+  document.getElementById('nut-mac-dinh').addEventListener('click', function () {
+    oMauChu.value = '#33302a'; oMauNen.value = '#ffffff'; oCoChu.value = 18; oBoGoc.value = 12;
+    canChu = 'left';
+    nutCan.forEach(function (n) { n.classList.toggle('bam', n.dataset.can === 'left'); });
+    capNhat();
+  });
+  capNhat();
+</script>
+</body>
+</html>
