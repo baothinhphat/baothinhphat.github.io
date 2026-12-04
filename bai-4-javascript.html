@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 4 — JavaScript cơ bản | Học làm web của Mon</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #f6f1e7; color: #33302a; line-height: 1.6; }
+  header { background: #4c7a3f; color: #fff; padding: 32px 20px; text-align: center; }
+  header h1 { margin: 0 0 8px; font-size: 1.8rem; }
+  header p { margin: 0; opacity: 0.9; }
+  nav { text-align: center; padding: 12px; background: #e9e2cf; }
+  nav a { color: #4c7a3f; font-weight: 600; text-decoration: none; margin: 0 10px; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px; }
+  section { background: #fff; border: 1px solid #e3dcc9; border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; }
+  h2 { margin-top: 0; color: #4c7a3f; }
+  code { background: #f0ebdd; padding: 2px 6px; border-radius: 6px; }
+  pre { background: #33302a; color: #f6f1e7; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 0.9rem; }
+  pre code { background: none; padding: 0; }
+  .quiz-q { margin-bottom: 16px; }
+  .quiz-q p { font-weight: 600; margin-bottom: 8px; }
+  .quiz-q button { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 10px 12px; border: 1px solid #d8d0b8; border-radius: 8px; background: #fff; cursor: pointer; font-size: 1rem; }
+  .quiz-q button:hover { background: #f6f1e7; }
+  .quiz-q button.dung { background: #dcead2; border-color: #4c7a3f; }
+  .quiz-q button.sai { background: #f3d9d2; border-color: #b0563a; }
+  .ket-qua { font-weight: 600; min-height: 1.4em; }
+  .nut { background: #4c7a3f; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 1rem; margin: 8px 8px 0 0; }
+  .nut.phu { background: #fff; color: #4c7a3f; border: 1px solid #4c7a3f; }
+  .hang-dieu-khien { margin: 10px 0; }
+  .hang-dieu-khien label { display: inline-block; min-width: 140px; font-weight: 600; }
+  .hang-dieu-khien input { padding: 8px 10px; border: 1px solid #d8d0b8; border-radius: 8px; font-size: 1rem; width: 160px; }
+  #ket-qua-tinh { background: #f0ebdd; border-radius: 10px; padding: 14px 16px; margin-top: 12px; font-size: 1.1rem; }
+  #loi-chao { font-size: 1.3rem; font-weight: 700; color: #4c7a3f; margin: 12px 0; }
+  footer { text-align: center; color: #8a8371; padding: 24px 16px 40px; font-size: 0.9rem; }
+  footer a { color: #4c7a3f; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bài 4 — JavaScript cơ bản</h1>
+  <p>JavaScript làm trang web cử động được: bấm nút, tính tiền, đổi chữ ngay trên trang.</p>
+</header>
+<nav><a href="index.html">← Trang chủ</a> · <a href="bai-3-css.html">← Bài 3: CSS cơ bản</a></nav>
+<main>
+  <section>
+    <h2>1. JavaScript là gì?</h2>
+    <p>Nếu HTML là khung xương (Bài 2) và CSS là quần áo (Bài 3), thì <strong>JavaScript là cử động</strong>: bấm nút thì hiện chữ, nhập số thì tính tiền, cuộn trang thì đổi màu.</p>
+    <p>Ba thứ này làm việc cùng nhau trong một trang: HTML dựng khung, CSS tô màu, JavaScript xử lý khi người ta tương tác.</p>
+  </section>
+  <section>
+    <h2>2. Gắn JavaScript vào trang</h2>
+    <p>Viết mã JavaScript trong cặp thẻ <code>&lt;script&gt;...&lt;/script&gt;</code>, đặt ở <strong>cuối thẻ <code>&lt;body&gt;</code></strong>, ngay trước <code>&lt;/body&gt;</code> — để trang hiện ra trước rồi mã mới chạy.</p>
+    <pre><code>&lt;button onclick="chao()"&gt;Chào nhé&lt;/button&gt;
+&lt;p id="loi-chao"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  function chao() {
+    document.getElementById('loi-chao').textContent = 'Chào Mon, chúc một ngày tốt lành!';
+  }
+&lt;/script&gt;</code></pre>
+    <p>Đọc là: nút có <code>onclick="chao()"</code> — bấm nút thì gọi hàm <code>chao()</code>; hàm tìm phần tử có <code>id="loi-chao"</code> rồi đổi chữ bên trong nó.</p>
+    <p id="loi-chao">Bấm nút dưới đây thử nhé.</p>
+    <button class="nut" onclick="chao()">Chào nhé</button>
+  </section>
+  <section>
+    <h2>3. Biến: cái hộp đựng số liệu</h2>
+    <p><strong>Biến</strong> là cái tên mình đặt cho một giá trị, để dùng lại sau. Khai báo bằng <code>let</code>:</p>
+    <pre><code>let giaMotKg = 18000;   // giá 1 kg gạo, đơn vị đồng
+let soKg = 5;           // khách mua 5 kg
+let tongTien = giaMotKg * soKg;  // 90000</code></pre>
+    <ul>
+      <li><code>let</code> — tạo biến mới, giá trị đổi được sau này.</li>
+      <li><code>*</code> là nhân, <code>+</code> là cộng, <code>-</code> là trừ, <code>/</code> là chia.</li>
+      <li>Tên biến viết không dấu, không khoảng trắng: <code>giaMotKg</code>, <code>tongTien</code>.</li>
+      <li>Chữ thì đặt trong dấu nháy: <code>let tenGao = "ST25";</code></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Bài tập 1 — Trắc nghiệm nhanh</h2>
+    <p>Bấm chọn đáp án, kết quả hiện ngay.</p>
+    <div class="quiz-q">
+      <p>Câu 1: Thẻ nào dùng để viết mã JavaScript trong trang?</p>
+      <button data-dung="1">&lt;script&gt;</button>
+      <button>&lt;javascript&gt;</button>
+      <button>&lt;style&gt;</button>
+      <p class="ket-qua"></p>
+    </div>
+    <div class="quiz-q">
+      <p>Câu 2: Lệnh nào đổi chữ trong phần tử có id="loi-chao"?</p>
+      <button>document.getElementById('loi-chao').color = '...';</button>
+      <button data-dung="1">document.getElementById('loi-chao').textContent = '...';</button>
+      <button>document.loi-chao = '...';</button>
+      <p class="ket-qua"></p>
+    </div>
+    <div class="quiz-q">
+      <p>Câu 3: Tính tiền 5 kg gạo, giá 18.000 đ/kg — viết đúng?</p>
+      <button>let tongTien = 18000 + 5;</button>
+      <button>let tongTien = "18000" * "5 kg";</button>
+      <button data-dung="1">let tongTien = 18000 * 5;</button>
+      <p class="ket-qua"></p>
+    </div>
+    <p id="diem-quiz">Điểm: 0 / 3</p>
+  </section>
+  <section>
+    <h2>Bài tập 2 — Sân chơi JavaScript: máy tính tiền gạo</h2>
+    <p>Nhập số kg và giá mỗi kg, bấm "Tính tiền" — JavaScript tính ngay, không cần tải lại trang. Thử đổi số xem kết quả đổi theo.</p>
+    <div class="hang-dieu-khien">
+      <label for="so-kg">Số kg gạo:</label>
+      <input type="number" id="so-kg" value="5" min="1">
+    </div>
+    <div class="hang-dieu-khien">
+      <label for="gia-kg">Giá mỗi kg (đồng):</label>
+      <input type="number" id="gia-kg" value="18000" min="0" step="500">
+    </div>
+    <button class="nut" id="nut-tinh">Tính tiền</button>
+    <button class="nut phu" id="nut-mac-dinh">Về mặc định</button>
+    <p id="ket-qua-tinh">5 kg × 18.000 đ = 90.000 đ</p>
+    <p>Đoạn mã đằng sau nút "Tính tiền" chỉ có mấy dòng — đây là toàn bộ JavaScript của sân chơi này:</p>
+    <pre><code>let soKg = Number(document.getElementById('so-kg').value);
+let giaKg = Number(document.getElementById('gia-kg').value);
+let tongTien = soKg * giaKg;
+// hiện kết quả ra màn hình
+document.getElementById('ket-qua-tinh').textContent =
+  soKg + ' kg × ' + giaKg + ' đ = ' + tongTien + ' đ';</code></pre>
+    <p><code>Number(...)</code> đổi chữ trong ô nhập thành số để nhân được — ô nhập luôn trả về chữ, không phải số.</p>
+  </section>
+  <section>
+    <h2>Bài tập 3 — Tự làm thử</h2>
+    <p>Thêm một nút "Giảm 10%" vào máy tính tiền gạo: bấm nút thì tổng tiền giảm 10% (nhân với 0.9). Gợi ý: tạo nút mới trong HTML, viết hàm mới trong <code>&lt;script&gt;</code>, dùng lại biến <code>tongTien</code>.</p>
+  </section>
+</main>
+<footer>Học làm web của Mon — Bài 4: JavaScript cơ bản · <a href="index.html">Về trang chủ</a></footer>
+<script>
+  function chao() {
+    document.getElementById('loi-chao').textContent = 'Chào Mon, chúc một ngày tốt lành!';
+  }
+  var diem = 0, daTraLoi = 0;
+  document.querySelectorAll('.quiz-q').forEach(function (khoi) {
+    var nut = khoi.querySelectorAll('button');
+    var ketQua = khoi.querySelector('.ket-qua');
+    nut.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (khoi.dataset.xong) return;
+        khoi.dataset.xong = '1';
+        daTraLoi++;
+        if (b.dataset.dung) { b.classList.add('dung'); ketQua.textContent = 'Đúng rồi!'; diem++; }
+        else { b.classList.add('sai'); ketQua.textContent = 'Chưa đúng — đáp án đúng đã tô xanh.'; khoi.querySelector('[data-dung]').classList.add('dung'); }
+        document.getElementById('diem-quiz').textContent = 'Điểm: ' + diem + ' / 3' + (daTraLoi === 3 ? (diem === 3 ? ' — Xuất sắc!' : ' — Thử lại sân chơi tính tiền gạo bên dưới để nhớ lâu hơn nhé.') : '');
+      });
+    });
+  });
+  function tinhTien() {
+    var soKg = Number(document.getElementById('so-kg').value);
+    var giaKg = Number(document.getElementById('gia-kg').value);
+    var tongTien = soKg * giaKg;
+    document.getElementById('ket-qua-tinh').textContent = soKg + ' kg × ' + giaKg.toLocaleString('vi-VN') + ' đ = ' + tongTien.toLocaleString('vi-VN') + ' đ';
+  }
+  document.getElementById('nut-tinh').addEventListener('click', tinhTien);
+  document.getElementById('nut-mac-dinh').addEventListener('click', function () {
+    document.getElementById('so-kg').value = 5;
+    document.getElementById('gia-kg').value = 18000;
+    tinhTien();
+  });
+</script>
+</body>
+</html>
